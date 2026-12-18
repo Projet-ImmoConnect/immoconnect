@@ -1,0 +1,19 @@
+meta {
+  name: Mes preferences
+  type: http
+  seq: 10
+}
+
+get {
+  url: {{adresse}}/moi/preferences
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{jeton}}
+}
+
+assert {
+  res.status: eq 200
+}

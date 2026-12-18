@@ -1,0 +1,30 @@
+meta {
+  name: Inscription proprietaire
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{adresse}}/comptes
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "telephone": "{{telephone}}",
+    "email": null,
+    "nom": "Essai",
+    "prenom": "Bruno",
+    "role": "PROPRIETAIRE",
+    "motDePasse": "{{motDePasse}}"
+  }
+}
+
+vars:post-response {
+  codeSimule: res.body.codeSimule
+}
+
+assert {
+  res.status: eq 201
+}

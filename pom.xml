@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+    <groupId>ci.immoconnect</groupId>
+    <artifactId>immoconnect-parent</artifactId>
+    <version>1.0.0</version>
+    <packaging>pom</packaging>
+    <name>IMMOConnect</name>
+
+    <modules>
+        <module>commun</module>
+        <module>backend</module>
+        <module>backend-admin</module>
+        <module>client</module>
+        <module>admin</module>
+    </modules>
+
+    <properties>
+        <maven.compiler.release>25</maven.compiler.release>
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+        <javafx.version>25</javafx.version>
+        <jakartaee.version>11.0.0</jakartaee.version>
+        <jsonb.version>3.0.1</jsonb.version>
+        <yasson.version>3.0.4</yasson.version>
+        <jjwt.version>0.12.6</jjwt.version>
+        <bcrypt.version>0.10.2</bcrypt.version>
+    </properties>
+
+    <dependencyManagement>
+        <dependencies>
+            <dependency><groupId>ci.immoconnect</groupId><artifactId>immoconnect-commun</artifactId><version>${project.version}</version></dependency>
+            <dependency><groupId>ci.immoconnect</groupId><artifactId>immoconnect-client</artifactId><version>${project.version}</version></dependency>
+            <dependency><groupId>jakarta.platform</groupId><artifactId>jakarta.jakartaee-api</artifactId><version>${jakartaee.version}</version><scope>provided</scope></dependency>
+            <dependency><groupId>jakarta.json.bind</groupId><artifactId>jakarta.json.bind-api</artifactId><version>${jsonb.version}</version></dependency>
+            <dependency><groupId>org.eclipse</groupId><artifactId>yasson</artifactId><version>${yasson.version}</version></dependency>
+            <dependency><groupId>org.openjfx</groupId><artifactId>javafx-controls</artifactId><version>${javafx.version}</version></dependency>
+            <dependency><groupId>io.jsonwebtoken</groupId><artifactId>jjwt-api</artifactId><version>${jjwt.version}</version></dependency>
+            <dependency><groupId>io.jsonwebtoken</groupId><artifactId>jjwt-impl</artifactId><version>${jjwt.version}</version><scope>runtime</scope></dependency>
+            <dependency><groupId>io.jsonwebtoken</groupId><artifactId>jjwt-jackson</artifactId><version>${jjwt.version}</version><scope>runtime</scope></dependency>
+            <dependency><groupId>at.favre.lib</groupId><artifactId>bcrypt</artifactId><version>${bcrypt.version}</version></dependency>
+        </dependencies>
+    </dependencyManagement>
+
+    <build>
+        <pluginManagement>
+            <plugins>
+                <plugin><groupId>org.apache.maven.plugins</groupId><artifactId>maven-compiler-plugin</artifactId><version>3.13.0</version></plugin>
+                <plugin><groupId>org.apache.maven.plugins</groupId><artifactId>maven-war-plugin</artifactId><version>3.4.0</version></plugin>
+                <plugin><groupId>org.openjfx</groupId><artifactId>javafx-maven-plugin</artifactId><version>0.0.8</version></plugin>
+            </plugins>
+        </pluginManagement>
+    </build>
+</project>

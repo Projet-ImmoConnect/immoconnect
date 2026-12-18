@@ -1,0 +1,16 @@
+meta {
+  name: Etat du back-end
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{adresse}}/etat
+  body: none
+  auth: none
+}
+
+assert {
+  res.status: eq 200
+  res.body.baseDisponible: eq true
+}

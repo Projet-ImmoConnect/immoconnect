@@ -1,0 +1,21 @@
+meta {
+  name: Renvoi du code trop tot
+  type: http
+  seq: 4
+}
+
+post {
+  url: {{adresse}}/comptes/verification/renvoi
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "telephone": "{{telephone}}"
+  }
+}
+
+assert {
+  res.status: eq 429
+}

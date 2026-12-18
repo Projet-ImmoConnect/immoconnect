@@ -1,0 +1,20 @@
+meta {
+  name: Jeton proprietaire refuse par le back-end Administrateur
+  type: http
+  seq: 15
+}
+
+get {
+  url: {{adresseAdmin}}/admin/tableau-de-bord
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{jeton}}
+}
+
+assert {
+  res.status: eq 401
+  res.body.code: eq NON_CONNECTE
+}

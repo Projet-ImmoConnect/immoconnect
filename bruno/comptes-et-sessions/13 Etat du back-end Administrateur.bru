@@ -1,0 +1,16 @@
+meta {
+  name: Etat du back-end Administrateur
+  type: http
+  seq: 13
+}
+
+get {
+  url: {{adresseAdmin}}/admin/etat
+  body: none
+  auth: none
+}
+
+assert {
+  res.status: eq 200
+  res.body.baseDisponible: eq true
+}

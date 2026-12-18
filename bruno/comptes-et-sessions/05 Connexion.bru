@@ -1,0 +1,28 @@
+meta {
+  name: Connexion
+  type: http
+  seq: 5
+}
+
+post {
+  url: {{adresse}}/sessions
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "telephone": "{{telephone}}",
+    "motDePasse": "{{motDePasse}}",
+    "espace": "CLIENT"
+  }
+}
+
+vars:post-response {
+  jeton: res.body.jeton
+}
+
+assert {
+  res.status: eq 200
+  res.body.profil.role: eq PROPRIETAIRE
+}

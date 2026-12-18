@@ -1,0 +1,26 @@
+meta {
+  name: Verification du telephone
+  type: http
+  seq: 3
+}
+
+post {
+  url: {{adresse}}/comptes/verification
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "telephone": "{{telephone}}",
+    "code": "{{codeSimule}}"
+  }
+}
+
+vars:post-response {
+  jeton: res.body.jeton
+}
+
+assert {
+  res.status: eq 200
+}

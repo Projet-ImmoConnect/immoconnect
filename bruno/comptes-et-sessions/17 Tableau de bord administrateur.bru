@@ -1,0 +1,19 @@
+meta {
+  name: Tableau de bord administrateur
+  type: http
+  seq: 17
+}
+
+get {
+  url: {{adresseAdmin}}/admin/tableau-de-bord
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{jetonAdmin}}
+}
+
+assert {
+  res.status: eq 200
+}

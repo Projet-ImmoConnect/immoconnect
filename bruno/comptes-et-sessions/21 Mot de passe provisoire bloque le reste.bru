@@ -1,0 +1,20 @@
+meta {
+  name: Mot de passe provisoire bloque le reste
+  type: http
+  seq: 21
+}
+
+get {
+  url: {{adresseAdmin}}/admin/tableau-de-bord
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{jetonProvisoire}}
+}
+
+assert {
+  res.status: eq 403
+  res.body.code: eq MOT_DE_PASSE_PROVISOIRE
+}

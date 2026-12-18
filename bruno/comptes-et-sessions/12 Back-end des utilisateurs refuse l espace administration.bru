@@ -1,0 +1,24 @@
+meta {
+  name: Back-end des utilisateurs refuse l espace administration
+  type: http
+  seq: 12
+}
+
+post {
+  url: {{adresse}}/sessions
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "telephone": "{{adminTelephone}}",
+    "motDePasse": "{{adminMotDePasse}}",
+    "espace": "ADMINISTRATION"
+  }
+}
+
+assert {
+  res.status: eq 403
+  res.body.code: eq ESPACE_INTERDIT
+}

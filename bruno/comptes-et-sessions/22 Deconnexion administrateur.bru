@@ -1,0 +1,19 @@
+meta {
+  name: Deconnexion administrateur
+  type: http
+  seq: 22
+}
+
+delete {
+  url: {{adresseAdmin}}/admin/sessions
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{jetonAdmin}}
+}
+
+assert {
+  res.status: eq 204
+}

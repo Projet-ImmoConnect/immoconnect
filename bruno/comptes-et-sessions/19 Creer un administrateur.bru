@@ -1,0 +1,31 @@
+meta {
+  name: Creer un administrateur
+  type: http
+  seq: 19
+}
+
+post {
+  url: {{adresseAdmin}}/admin/administrateurs
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{jetonAdmin}}
+}
+
+body:json {
+  {
+    "telephone": "{{nouvelAdminTelephone}}",
+    "nom": "Essai",
+    "prenom": "Bruno"
+  }
+}
+
+vars:post-response {
+  provisoire: res.body.motDePasse
+}
+
+assert {
+  res.status: eq 201
+}

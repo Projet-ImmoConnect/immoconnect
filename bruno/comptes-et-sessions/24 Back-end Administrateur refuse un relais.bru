@@ -1,0 +1,25 @@
+meta {
+  name: Back-end Administrateur refuse un relais
+  type: http
+  seq: 24
+}
+
+get {
+  url: {{adresseAdmin}}/admin/etat
+  body: none
+  auth: none
+}
+
+headers {
+  X-Forwarded-For: 41.207.10.20
+}
+
+docs {
+  Une demande passée par un relais (proxy, tunnel) porte l'en-tête X-Forwarded-For.
+  Même si elle arrive par « localhost », le back-end Administrateur doit la refuser.
+}
+
+assert {
+  res.status: eq 403
+  res.body.code: eq ACCES_REFUSE
+}

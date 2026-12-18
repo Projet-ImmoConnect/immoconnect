@@ -1,0 +1,19 @@
+meta {
+  name: Mon profil
+  type: http
+  seq: 7
+}
+
+get {
+  url: {{adresse}}/moi
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{jeton}}
+}
+
+assert {
+  res.status: eq 200
+}

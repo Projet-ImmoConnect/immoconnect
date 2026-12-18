@@ -1,0 +1,27 @@
+meta {
+  name: Connexion avec le mot de passe provisoire
+  type: http
+  seq: 20
+}
+
+post {
+  url: {{adresseAdmin}}/admin/sessions
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "telephone": "{{nouvelAdminTelephone}}",
+    "motDePasse": "{{provisoire}}"
+  }
+}
+
+vars:post-response {
+  jetonProvisoire: res.body.jeton
+}
+
+assert {
+  res.status: eq 200
+  res.body.profil.doitChangerMotDePasse: eq true
+}

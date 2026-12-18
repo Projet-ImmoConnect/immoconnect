@@ -1,0 +1,20 @@
+meta {
+  name: Resume du tableau de bord
+  type: http
+  seq: 9
+}
+
+get {
+  url: {{adresse}}/moi/resume
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{jeton}}
+}
+
+assert {
+  res.status: eq 200
+  res.body.biens: eq 0
+}

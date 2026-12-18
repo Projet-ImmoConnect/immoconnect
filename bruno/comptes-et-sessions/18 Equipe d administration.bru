@@ -1,0 +1,19 @@
+meta {
+  name: Equipe d administration
+  type: http
+  seq: 18
+}
+
+get {
+  url: {{adresseAdmin}}/admin/administrateurs
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{jetonAdmin}}
+}
+
+assert {
+  res.status: eq 200
+}

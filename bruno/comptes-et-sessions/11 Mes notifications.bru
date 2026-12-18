@@ -1,0 +1,19 @@
+meta {
+  name: Mes notifications
+  type: http
+  seq: 11
+}
+
+get {
+  url: {{adresse}}/moi/notifications?nonLues=false
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{jeton}}
+}
+
+assert {
+  res.status: eq 200
+}

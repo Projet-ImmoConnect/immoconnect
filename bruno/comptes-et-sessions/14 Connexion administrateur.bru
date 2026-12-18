@@ -1,0 +1,26 @@
+meta {
+  name: Connexion administrateur
+  type: http
+  seq: 14
+}
+
+post {
+  url: {{adresseAdmin}}/admin/sessions
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "telephone": "{{adminTelephone}}",
+    "motDePasse": "{{adminMotDePasse}}"
+  }
+}
+
+vars:post-response {
+  jetonAdmin: res.body.jeton
+}
+
+assert {
+  res.status: eq 200
+}
